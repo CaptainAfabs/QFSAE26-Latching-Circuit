@@ -29,6 +29,7 @@ See `docs/R2.1_Change_Spec.md` for the full list.
 | `fabrication/R2.0/` | Gerbers, BOM, placement file and order notes for the original R2.0 |
 | `bom/` | DigiKey order list, JLC and Altium style BOMs, harness connector list |
 | `docs/` | Change spec, fabrication notes, review sheet, bench test plan |
+| `docs/Assembly_Guide_R2.1.md` | Hand assembly order and first power up |
 | `docs/pdf/` | Schematic PDF and board PDF (all fabrication layers) for R2.1 |
 | `simulation/` | Latch behaviour and reset window simulation scripts with saved results |
 | `images/` | Board renders |
@@ -48,3 +49,6 @@ See `docs/R2.1_Change_Spec.md` for the full list.
 R2.1 Micro-Fit design reviewed and signed off by the electrical lead. The board has been ordered. Assembly and bench testing are still to come, following `docs/Bench_Test_Plan_R2.1.md`.
 
 The placement file lists every SMD part with absolute board coordinates (Y negated, matching the Gerbers). It is a reference for hand assembly with the stencil, and no manufacturer rotation corrections are applied.
+
+## License
+MIT. See `LICENSE`.
