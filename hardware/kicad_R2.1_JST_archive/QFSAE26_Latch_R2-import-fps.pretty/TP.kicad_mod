@@ -1,0 +1,37 @@
+(footprint "TP"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Test pad 1.5 mm")
+	(attr smd)
+	(property "Reference" "REF**"
+		(at 0 -1.9 0)
+		(layer "F.SilkS")
+		(uuid "6537aff7-c2fb-43c2-ad41-c830f789107e")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TP"
+		(at 0 1.9 0)
+		(layer "F.Fab")
+		(uuid "dd6cfcd0-18c8-4b8d-9ed4-1954b61153cd")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd circle
+		(at 0 0)
+		(size 1.5 1.5)
+		(layers "F.Cu" "F.Mask")
+		(uuid "85216ae7-fbd4-4d36-949d-561fd87d8cae")
+	)
+	(embedded_fonts no)
+)

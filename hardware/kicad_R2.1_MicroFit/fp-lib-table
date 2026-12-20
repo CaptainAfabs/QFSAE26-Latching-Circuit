@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "QFSAE26_Latch_R2-import-fps") (type "KiCad") (uri "${KIPRJMOD}/QFSAE26_Latch_R2-import-fps.pretty") (options "kicad_import_cache=1") (descr ""))
+)

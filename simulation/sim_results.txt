@@ -1,0 +1,89 @@
+R2.1 simulation results, generated 2026-11-22
+ASSUMED (not datasheet): P FET Vth 1.2 V and K 0.014 (swept 0.8 to 2.0 V, K 0.007 to 0.03), BAT54A 0.35 V, pickup 9.0 V, dropout 4 V, C7 70 percent effective.
+
+=== Timeout sweep, R14=2.2M C7=10uF, Cfactor 0.55 to 1.0, Vs 10 to 14.6 V, Vth 0.8 to 2.0 V, K 0.007 to 0.03: min 8.2 s, max 47.1 s ===
+(from sim_window.py; shortest corner Vs=10 V Vth=2.0 K=0.007 Cf=0.55)
+
+=== Behaviour scenarios (sim_latch_r21.py) ===
+
+S1 normal start, all healthy, IMD ready at 3 s
+   t=  0.01s  IMD relay open, BMS relay open  SDC OPEN
+   t=  0.01s  IMD relay open, BMS relay CLOSED  SDC OPEN
+   t=  3.01s  IMD relay CLOSED, BMS relay CLOSED  SDC CLOSED
+
+S2 fault after start (IMD fault t=20..25 s), then power cycle at 40 s
+   t=  0.01s  IMD relay open, BMS relay open  SDC OPEN
+   t=  0.01s  IMD relay open, BMS relay CLOSED  SDC OPEN
+   t=  3.01s  IMD relay CLOSED, BMS relay CLOSED  SDC CLOSED
+   t= 20.01s  IMD relay open, BMS relay CLOSED  SDC OPEN
+   t= 40.01s  IMD relay open, BMS relay open  SDC OPEN
+   t= 41.02s  IMD relay open, BMS relay CLOSED  SDC OPEN
+   t= 44.01s  IMD relay CLOSED, BMS relay CLOSED  SDC CLOSED
+
+S3 IMD takes 12 s to be ready (window timeout ~8 s or longer)
+   t=  0.01s  IMD relay open, BMS relay open  SDC OPEN
+   t=  0.01s  IMD relay open, BMS relay CLOSED  SDC OPEN
+   t= 12.01s  IMD relay CLOSED, BMS relay CLOSED  SDC CLOSED
+
+S4 IMD not ready until 40 s, so the window expires first and the IMD latch stays open until the next power cycle
+   t=  0.01s  IMD relay open, BMS relay open  SDC OPEN
+   t=  0.01s  IMD relay open, BMS relay CLOSED  SDC OPEN
+   t= 80.00s  IMD relay open, BMS relay open  SDC OPEN
+   t= 81.01s  IMD relay open, BMS relay CLOSED  SDC OPEN
+
+S5 SIM_IMD grounded at t=15 s, released at 18 s, power cycle at 30 s
+   t=  0.01s  IMD relay open, BMS relay open  SDC OPEN
+   t=  0.01s  IMD relay open, BMS relay CLOSED  SDC OPEN
+   t=  3.01s  IMD relay CLOSED, BMS relay CLOSED  SDC CLOSED
+   t= 15.01s  IMD relay open, BMS relay CLOSED  SDC OPEN
+   t= 30.00s  IMD relay open, BMS relay open  SDC OPEN
+   t= 31.01s  IMD relay open, BMS relay CLOSED  SDC OPEN
+   t= 34.00s  IMD relay CLOSED, BMS relay CLOSED  SDC CLOSED
+
+S6 SIM_BMS grounded at t=15 s, released at 18 s, power cycle at 30 s
+   t=  0.01s  IMD relay open, BMS relay open  SDC OPEN
+   t=  0.01s  IMD relay open, BMS relay CLOSED  SDC OPEN
+   t=  3.01s  IMD relay CLOSED, BMS relay CLOSED  SDC CLOSED
+   t= 15.01s  IMD relay CLOSED, BMS relay open  SDC OPEN
+   t= 30.00s  IMD relay open, BMS relay open  SDC OPEN
+   t= 31.01s  IMD relay open, BMS relay CLOSED  SDC OPEN
+   t= 34.00s  IMD relay CLOSED, BMS relay CLOSED  SDC CLOSED
+
+S7 SIM_BMS held during power up, released at 5 s (inside window)
+   t=  0.01s  IMD relay open, BMS relay open  SDC OPEN
+   t=  3.01s  IMD relay CLOSED, BMS relay open  SDC OPEN
+   t=  5.00s  IMD relay CLOSED, BMS relay CLOSED  SDC CLOSED
+
+S8 SIM_BMS held during power up, released at 60 s (after window)
+   t=  0.01s  IMD relay open, BMS relay open  SDC OPEN
+   t=  3.01s  IMD relay CLOSED, BMS relay open  SDC OPEN
+
+S9 Orion DCE floats at t=15 s (BMS fault), regrounded at 18 s
+   t=  0.01s  IMD relay open, BMS relay open  SDC OPEN
+   t=  0.01s  IMD relay open, BMS relay CLOSED  SDC OPEN
+   t=  3.01s  IMD relay CLOSED, BMS relay CLOSED  SDC CLOSED
+   t= 15.01s  IMD relay CLOSED, BMS relay open  SDC OPEN
+
+S10 fast power cycle: off 0.2 s then on, at t=20 s
+   t=  0.01s  IMD relay open, BMS relay open  SDC OPEN
+   t=  0.01s  IMD relay open, BMS relay CLOSED  SDC OPEN
+   t=  3.01s  IMD relay CLOSED, BMS relay CLOSED  SDC CLOSED
+   t= 20.01s  IMD relay open, BMS relay open  SDC OPEN
+   t= 20.22s  IMD relay open, BMS relay CLOSED  SDC OPEN
+   t= 23.21s  IMD relay CLOSED, BMS relay CLOSED  SDC CLOSED
+
+S11 supply 10.0 V start (GLV minimum)
+   t=  0.01s  IMD relay open, BMS relay open  SDC OPEN
+   t=  0.01s  IMD relay open, BMS relay CLOSED  SDC OPEN
+   t=  3.01s  IMD relay CLOSED, BMS relay CLOSED  SDC CLOSED
+
+S12 supply 14.6 V start
+   t=  0.01s  IMD relay open, BMS relay open  SDC OPEN
+   t=  0.01s  IMD relay open, BMS relay CLOSED  SDC OPEN
+   t=  3.01s  IMD relay CLOSED, BMS relay CLOSED  SDC CLOSED
+
+SIM pin margins (2N7002 Vgs(th) min assumed 1.0 V, check datasheet)
+   R_sim=  100 ohm  Q1 gate=0.11 V   Q4 gate=0.012 V
+   R_sim=  220 ohm  Q1 gate=0.25 V   Q4 gate=0.026 V
+   R_sim=  470 ohm  Q1 gate=0.51 V   Q4 gate=0.056 V
+   R_sim= 1000 ohm  Q1 gate=1.04 V   Q4 gate=0.119 V

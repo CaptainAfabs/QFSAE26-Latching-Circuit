@@ -1,0 +1,95 @@
+(footprint "JST_XH_B3B-XH-A"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "JST XH B3B-XH-A 3 pin header, 2.5 mm pitch")
+	(attr through_hole)
+	(property "Reference" "REF**"
+		(at 0 -3.8 0)
+		(layer "F.SilkS")
+		(uuid "d9158dc4-0f05-418b-b68a-ad580434fe32")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "B3B-XH-A"
+		(at 0 3.8 0)
+		(layer "F.Fab")
+		(uuid "691b5796-0291-44ae-996f-b2823cd3a6be")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -2.45008 -2.35001)
+		(end 7.45 -2.35001)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a102b742-1940-4f43-84de-26e95f01f326")
+	)
+	(fp_line
+		(start -2.45008 3.40005)
+		(end -2.45008 -2.35001)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5fb6e141-1170-47b4-802a-0fcf5bafd15a")
+	)
+	(fp_line
+		(start -2.45008 3.40005)
+		(end 7.45 3.40005)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "de298dce-50d4-4649-9991-ef50dbce8c10")
+	)
+	(fp_line
+		(start 7.45 3.40005)
+		(end 7.45 -2.35001)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6d0a308c-1051-436f-9be7-0ef3a37a5acc")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 1.70002 1.70002)
+		(drill 0.94996)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "693ee7af-c4a2-400a-b8aa-1498461fdc90")
+	)
+	(pad "2" thru_hole circle
+		(at 2.5 0)
+		(size 1.70002 1.70002)
+		(drill 0.94996)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "47bd966b-ed4f-4996-80dc-c96323cac8dc")
+	)
+	(pad "3" thru_hole circle
+		(at 5 0)
+		(size 1.70002 1.70002)
+		(drill 0.94996)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b1cd06ba-d0d9-4ccb-84cf-16b67af8a2c0")
+	)
+	(embedded_fonts no)
+)

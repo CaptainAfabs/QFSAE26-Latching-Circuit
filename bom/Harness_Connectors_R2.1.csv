@@ -1,0 +1,6 @@
+Family,Use,Manufacturer,MPN,DigiKey PN,Order qty,Note
+Micro-Fit 3.0,PCB header 6 pin vertical (J1 J2 J3),Molex,0430450612,WM1791-ND,6,On the board
+Micro-Fit 3.0,PCB header 4 pin vertical (J4),Molex,0430450412,WM1790-ND,2,On the board. No 3 pin Micro-Fit so pin 4 is unused
+Micro-Fit 3.0,Harness housing 6 pin (J1 J2 J3),Molex,0430250600,WM1785-ND,6,
+Micro-Fit 3.0,Harness housing 4 pin (J4),Molex,0430250400,WM1784-ND,2,Leave cavity 4 empty
+Micro-Fit 3.0,Crimp 20 to 24 AWG,Molex,0430300001,WM1837CT-ND,42,Check the terminal series against the housing on the Molex page before ordering
